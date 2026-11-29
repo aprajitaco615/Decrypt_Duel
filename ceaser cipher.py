@@ -1,8 +1,10 @@
 def encrypt_ceaser(message): 
     while True:
         try:
-            jump=int(input('Enter value to jump'))
-            break
+            jump=int(input('Enter value to jump')) #only accepts positive values for jump 
+            if jump <= 0 : 
+                raise ValueError
+            break 
         except ValueError:
             print('Please enter a valid numerical value')
         
@@ -10,5 +12,4 @@ def encrypt_ceaser(message):
     
     
     jump=jump%26
-    
-    
+   
