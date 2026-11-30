@@ -1,7 +1,7 @@
 
 
 def encrypt_ceaser(message): 
-    jump = input_jump()
+    jump = get_jump()
     
     enc_mes = ''
 
@@ -27,7 +27,7 @@ def encrypt_ceaser(message):
     return enc_mes   
 
 
-def input_jump():
+def get_jump():
     while True:
         try:
             jump=int(input('Enter value to jump')) #only accepts positive values for jump 

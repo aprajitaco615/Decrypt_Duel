@@ -1,6 +1,3 @@
-def main(): 
-    key = get_keyword
-    key = prepare_key("Hello", key)
 
 def get_keyword(): 
     while True: 
@@ -14,7 +11,9 @@ def get_keyword():
             print("Please enter a valid alphabet-only key")
 
 
-def prepare_key(message, key):
+def prepare_key(message):
+    key = get_keyword
+
     m_len = len(message) 
     k_len = len(key) 
 
