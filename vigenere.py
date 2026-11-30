@@ -27,4 +27,28 @@ def prepare_key(message, key):
     return key 
 
 
+def encryption_vigenere(message, key): 
+    enc_mes = ""
+
+    for index in range(len(message)):
+        char = message[index]
+        
+        if char.isalpha():
+            shift = ord(key[index].upper()) - 65 #decides the shift value by the letter in the keyword 
+            
+            if char.isupper():
+                new_char = (ord(char) - 65 + shift) % 26 + 65 
+            else:
+                new_char = (ord(char) - 97 + shift) % 26 + 97 
+                
+            enc_mes += chr(new_char)
+        else:
+            enc_mes += char
+
+    return enc_mes
+
+
+
+            
+
     
