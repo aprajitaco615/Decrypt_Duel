@@ -6,10 +6,12 @@ def get_rails(message):
                 raise ValueError
             if rails > len(message)//2: 
                 raise ValueError 
+            if rails == 1:
+                raise ValueError
             return rails
             
         except ValueError:
-            print('Please enter a valid numerical value less than half the length of message')
+            print('Please enter a valid numerical value less than half the length of message but greater than 1!')
 
         
 
@@ -21,12 +23,14 @@ def encrypt_rail(message):
         rails[i] = [] 
 
     counter = 0 
+    direction = 1 
     
     for i in range(len(message)): 
-        if counter>nRail-1: 
-            counter = 0 
         rails[counter].append(message[i])
-        counter += 1 
+        if (counter== nRail-1 and direction == 1) or (counter == 0 and direction == -1): 
+            direction *= -1 
+        
+        counter += direction
 
     enc_mes = []
     for i in range(nRail): 
